@@ -38,7 +38,7 @@ body {
   padding: 0 24px;
 }
 
-/* Navbar */
+/* Navbar & Brand */
 .navbar {
   background: #ffffff;
   color: var(--navy);
@@ -54,6 +54,7 @@ body {
   justify-content: space-between;
   align-items: center;
   height: 90px;
+  position: relative;
 }
 
 .brand {
@@ -64,11 +65,10 @@ body {
   border-radius: 8px;
   padding: 6px 12px;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .brand:hover {
-  border-color: var(--cyan);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(40, 169, 217, 0.18);
 }
@@ -77,9 +77,19 @@ body {
   height: 70px;
   width: auto;
   display: block;
-  border-radius: 4px;
 }
 
+/* Hide checkbox and hamburger icon on desktop */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+  cursor: pointer;
+}
+
+/* Navigation Links (Desktop) */
 .nav-links {
   display: flex;
   align-items: center;
@@ -115,6 +125,103 @@ body {
 
 .nav-links a:not(.btn-nav):hover::after {
   width: 100%;
+}
+
+/* Mobile & Tablet Hamburger Menu (< 960px) */
+@media (max-width: 960px) {
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    z-index: 102;
+    padding: 2px 0;
+  }
+
+  .nav-toggle-label span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--navy);
+    border-radius: 2px;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                opacity 0.2s ease,
+                background-color 0.2s ease;
+    transform-origin: left center;
+  }
+
+  /* Morph 3 lines to 'X' when open */
+  .nav-toggle:checked ~ .nav-toggle-label span:nth-child(1) {
+    transform: rotate(45deg) translate(2px, -1px);
+    background-color: var(--cyan);
+  }
+
+  .nav-toggle:checked ~ .nav-toggle-label span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked ~ .nav-toggle-label span:nth-child(3) {
+    transform: rotate(-45deg) translate(2px, 1px);
+    background-color: var(--cyan);
+  }
+
+  /* Mobile Dropdown Menu */
+  .nav-links {
+    position: absolute;
+    top: 90px;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 20px rgba(42, 65, 92, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                opacity 0.25s ease,
+                visibility 0.25s ease;
+    z-index: 101;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 16px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--navy);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    background: #f8fafc;
+    color: var(--cyan);
+  }
+
+  .nav-links a::after {
+    display: none !important;
+  }
+
+  .nav-links .btn-nav {
+    margin: 14px 24px;
+    text-align: center;
+    border-radius: 6px;
+    background: var(--cyan);
+    color: #ffffff;
+    padding: 12px;
+  }
+
+  .nav-toggle:checked ~ .nav-links {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 
 /* Home Section — Pure CSS Auto-Sliding Background */
@@ -514,7 +621,7 @@ body {
   color: #9bb7f0;
 }
 
-/* Responsive */
+/* Footer Responsive */
 @media (max-width: 768px) {
   .site-footer {
     padding: 44px 0 36px;
@@ -1150,31 +1257,6 @@ body {
     font-size: 2rem;
   }
 
-  /* 3-line Header Navigation on Mobile & Smaller Devices */
-  .nav-inner {
-    height: auto;
-    padding: 14px 0;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .nav-links {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: center;
-    gap: 10px 28px;
-    width: 100%;
-    text-align: center;
-  }
-
-  .nav-links a {
-    font-size: 0.92rem;
-  }
-
-  .nav-links .btn-nav {
-    padding: 6px 14px;
-  }
-
   .spaces-window {
     --visible: 1;
   }
@@ -1344,7 +1426,6 @@ body {
     grid-template-columns: 1fr;
   }
 }
-
 
 /* Collaborative Success — 2-Page Slider (12 Logos + 3 Logos, No Dots) */
 .clients-section {
@@ -1548,7 +1629,7 @@ body {
 
 .certifications-section .certifications-title {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 3.2rem; /* ~51px on desktop */
+  font-size: 3.2rem;
   font-weight: 400;
   color: var(--navy);
   line-height: 1.15;
