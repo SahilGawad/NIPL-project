@@ -11,15 +11,24 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="../assets/logo.png" alt="NIPL Logo" class="brand-logo" />
+        <img src="assets/logo.png" alt="NIPL Logo" class="brand-logo" />
       </a>
+
+      <!-- Required for the 3-line Hamburger Menu -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
       <nav class="nav-links">
         <a href="index.html">HOME</a>
         <a href="about.html">ABOUT</a>
-        <a href="index.html#services">SERVICES</a>
-        <a href="index.html#investor">INVESTOR</a>
+        <a href="#services">SERVICES</a>
+        <a href="#investor">INVESTOR</a>
         <a href="portfolio.html">PORTFOLIO</a>
-        <a href="index.html#contact" class="btn-nav">CONTACT</a>
+        <a href="#contact" class="btn-nav">Contact Us</a>
       </nav>
     </div>
   </header>
