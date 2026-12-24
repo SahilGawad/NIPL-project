@@ -1,35 +1,35 @@
 from flask import Flask, send_from_directory, request, redirect, url_for
 import os
 
+# Points directly to the root NIPL-project folder
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
-ASSETS_DIR = os.path.join(FRONTEND_DIR, "assets")
+ASSETS_DIR = os.path.join(BASE_DIR, "assets")
 
-app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
+app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
 
 @app.route("/")
 def home():
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    return send_from_directory(BASE_DIR, "index.html")
 
 @app.route("/about")
 def about():
-    return send_from_directory(FRONTEND_DIR, "about.html")
+    return send_from_directory(BASE_DIR, "about.html")
 
 @app.route("/video")
 def video():
-    return send_from_directory(FRONTEND_DIR, "video.html")
+    return send_from_directory(BASE_DIR, "video.html")
 
 @app.route("/portfolio")
 def portfolio():
-    return send_from_directory(FRONTEND_DIR, "portfolio.html")
+    return send_from_directory(BASE_DIR, "portfolio.html")
 
 @app.route("/assets/<path:filename>")
 def serve_assets(filename):
     return send_from_directory(ASSETS_DIR, filename)
 
 @app.route("/<path:filename>")
-def serve_frontend_files(filename):
-    return send_from_directory(FRONTEND_DIR, filename)
+def serve_root_files(filename):
+    return send_from_directory(BASE_DIR, filename)
 
 @app.route("/contact", methods=["POST"])
 def contact():
@@ -42,6 +42,6 @@ def contact():
 
 if __name__ == "__main__":
     logo_path = os.path.join(ASSETS_DIR, "logo.png")
-    print("FRONTEND_DIR:", FRONTEND_DIR)
+    print("BASE_DIR:", BASE_DIR)
     print("Logo found?:", os.path.exists(logo_path))
     app.run(debug=True, port=5001, threaded=True)
