@@ -145,17 +145,17 @@ body {
 }
 
 .slide-1 {
-  background-image: url("/assets/slide1.jpg");
+  background-image: url("assets/slide1.jpg");
   animation-delay: 0s;
 }
 
 .slide-2 {
-  background-image: url("/assets/slide2.jpg");
+  background-image: url("assets/slide2.jpg");
   animation-delay: 5s;
 }
 
 .slide-3 {
-  background-image: url("/assets/slide3.jpg");
+  background-image: url("assets/slide3.jpg");
   animation-delay: 10s;
 }
 
@@ -440,7 +440,7 @@ body {
 
 /* Left Column */
 .footer-brand-col {
-  max-width: 340px;
+  max-width: 440px;
 }
 
 .footer-logo-link {
@@ -536,9 +536,9 @@ body {
     white-space: normal;
   }
 
-  .footer-brand-col {
-  max-width: 440px; /* was 340px */
-}
+  .footer-contact-col {
+    justify-self: start;
+  }
 }
 
 /* Centered NIPL Intro Section */
@@ -643,7 +643,7 @@ body {
   justify-content: center;
   text-align: center;
   color: #ffffff;
-  background-image: url("/assets/portfolio-banner.jpg");
+  background-image: url("assets/portfolio-banner.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1527,7 +1527,7 @@ body {
 
 .certifications-section .certifications-title {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 3.2rem; /* ~64px on desktop */
+  font-size: 3.2rem; /* ~51px on desktop */
   font-weight: 400;
   color: var(--navy);
   line-height: 1.15;
