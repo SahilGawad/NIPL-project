@@ -23,7 +23,7 @@ def video():
 def portfolio():
     return send_from_directory(BASE_DIR, "portfolio.html")
 
-@app.route("assets/<path:filename>")
+@app.route("/assets/<path:filename>")
 def serve_assets(filename):
     return send_from_directory(ASSETS_DIR, filename)
 
