@@ -555,7 +555,6 @@ body {
   gap: 48px;
 }
 
-/* Left Column */
 .footer-brand-col {
   max-width: 440px;
 }
@@ -578,7 +577,6 @@ body {
   color: #cbd5e1;
 }
 
-/* Middle Column: Copyright */
 .footer-middle-col {
   display: flex;
   align-items: center;
@@ -594,7 +592,6 @@ body {
   white-space: nowrap;
 }
 
-/* Right Column: Reach us */
 .footer-contact-col {
   justify-self: end;
   min-width: 240px;
@@ -631,7 +628,6 @@ body {
   color: #9bb7f0;
 }
 
-/* Footer Responsive */
 @media (max-width: 768px) {
   .site-footer {
     padding: 44px 0 36px;
@@ -707,7 +703,6 @@ body {
   color: var(--navy);
 }
 
-/* Round Arrow Button */
 .round-arrow-btn {
   display: inline-flex;
   align-items: center;
@@ -1393,7 +1388,6 @@ body {
   line-height: 1.5;
 }
 
-/* Learn More Our Team Link */
 .experts-cta {
   margin-top: 44px;
 }
@@ -1423,7 +1417,6 @@ body {
   transform: translateX(6px);
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .experts-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1476,13 +1469,13 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
+  min-width: 0;
 }
 
 .cl-radio {
   display: none;
 }
 
-/* Left & Right Arrow Buttons */
 .cl-arrow {
   flex: 0 0 38px;
   width: 38px;
@@ -1506,13 +1499,12 @@ body {
   color: #ffffff;
 }
 
-/* Viewport */
 .clients-window {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
 }
 
-/* 2 Pages side-by-side -> 200% total width */
 .clients-track {
   display: flex;
   width: 200%;
@@ -1521,12 +1513,10 @@ body {
   animation: clientsTwoPages 10s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Pause auto-slide on hover */
 .clients-slider-wrap:hover .clients-track {
   animation-play-state: paused;
 }
 
-/* Manual arrow controls */
 #cl-page-1:checked ~ .clients-window .clients-track {
   animation: none;
   transform: translateX(0%);
@@ -1537,26 +1527,22 @@ body {
   transform: translateX(-50%);
 }
 
-/* Auto-slide smoothly between Page 1 (12 logos) and Page 2 (3 logos) */
 @keyframes clientsTwoPages {
   0%, 42%   { transform: translateX(0%); }
   50%, 92%  { transform: translateX(-50%); }
   100%      { transform: translateX(0%); }
 }
 
-/* Each page = 50% of the 200% track */
 .client-page {
   flex: 0 0 50%;
   display: grid;
   align-content: center;
 }
 
-/* Page 1: 4 columns x 3 rows = 12 logos */
 .client-page-grid {
   grid-template-columns: repeat(4, 1fr);
 }
 
-/* Page 2: 3 logos aligned to the left side of a 4-column grid, vertically centered */
 .client-page-three {
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
@@ -1573,7 +1559,6 @@ body {
   transition: background-color 0.25s ease;
 }
 
-/* Clean outer borders on Page 1 */
 .client-page-grid .client-cell:nth-child(4n) {
   border-right: none;
 }
@@ -1582,7 +1567,6 @@ body {
   border-bottom: none;
 }
 
-/* Clean borders on Page 2 (only the 3 logo cells) */
 .client-page-three .client-cell {
   border-bottom: 1px solid #edf2f7;
 }
@@ -1612,30 +1596,45 @@ body {
 /* Mobile & Tablet Fixes for Collaborative Success */
 @media (max-width: 960px) {
   .clients-section {
-    padding: 56px 0;
+    padding: 52px 0;
   }
 
   .clients-inner {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
   }
 
   .clients-header {
     text-align: center;
+    width: 100%;
   }
 
   .clients-title {
-    font-size: 2.3rem;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
   }
 
   .clients-subtitle {
     margin: 0 auto;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .clients-slider-wrap {
-    gap: 8px;
     width: 100%;
+    max-width: 100%;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clients-window {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
   }
 
   .cl-arrow {
@@ -1647,50 +1646,19 @@ body {
 }
 
 @media (max-width: 600px) {
-  /* Switch 4-column logo grids to 2 columns on phones */
-  .client-page-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .client-page-grid,
   .client-page-three {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
   }
 
   .client-cell {
-    height: 92px;
-    padding: 12px 10px;
+    height: 78px;
+    padding: 8px;
   }
 
   .client-cell img {
-    max-height: 50px;
-  }
-
-  /* Clean borders for 2-column grid on Page 1 */
-  .client-page-grid .client-cell:nth-child(4n) {
-    border-right: 1px solid #edf2f7;
-  }
-
-  .client-page-grid .client-cell:nth-child(2n) {
-    border-right: none;
-  }
-
-  .client-page-grid .client-cell:nth-child(n + 9) {
-    border-bottom: 1px solid #edf2f7;
-  }
-
-  .client-page-grid .client-cell:nth-child(n + 11) {
-    border-bottom: none;
-  }
-
-  /* Center the 3rd logo cleanly on Page 2 */
-  .client-page-three .client-cell:nth-child(2n) {
-    border-right: none;
-  }
-
-  .client-page-three .client-cell:last-child {
-    grid-column: 1 / -1;
-    border-right: none;
-    border-bottom: none;
+    max-height: 44px;
   }
 }
 
@@ -1712,12 +1680,6 @@ body {
   font-weight: 400;
   color: var(--navy);
   line-height: 1.15;
-}
-
-@media (max-width: 600px) {
-  .certifications-section .certifications-title {
-    font-size: 2.5rem;
-  }
 }
 
 /* Single horizontal row of 9 white logo cards on desktop */
@@ -1760,8 +1722,24 @@ body {
 }
 
 @media (max-width: 600px) {
+  .certifications-section .certifications-title {
+    font-size: 2.5rem;
+  }
+
+  .certifications-section .container {
+    padding: 0 16px;
+  }
+
   .certifications-row {
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 10px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .cert-card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
   }
 }
